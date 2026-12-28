@@ -1,5 +1,9 @@
 # Forced Entry
 
+[![CI](https://github.com/Hazardooo/sbox_forced_entry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hazardooo/sbox_forced_entry/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Hazardooo/sbox_forced_entry?label=release)](https://github.com/Hazardooo/sbox_forced_entry/releases)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **English** · [Русский](README.ru.md)
 
 Shoot the handle to force a locked door open, or use one well-placed blast to breach several doors at once. Forced Entry brings door breaching to Sandbox in s&box, with shared damage and independent recovery timers in multiplayer.
