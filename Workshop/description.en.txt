@@ -12,6 +12,8 @@ Forced Entry adds destructible locks and hinges to standard Sandbox doors. In mu
 On double doors, each leaf recovers separately. You can use the intact leaf without closing the breached one.
 
 [h2]Host settings[/h2]
+By default, both hinges on a leaf repair 60 seconds after the last hinge hit. Each leaf has its own timer. The host can change the delay, turn off automatic repair, keep a fixed timer or disable smooth straightening.
+
 Hold [b]Q[/b] and open [b]Settings → Server → Forced Entry[/b]. Choose Classic, Physics or Hybrid, adjust damage and recovery, or change the sounds, volume and sparks. The menu supports English and Russian.
 
 Works with standard Sandbox doors that have a collider. Decorative doors and custom controllers are outside its scope. Double Door Fix is optional.

@@ -37,6 +37,8 @@ Aim a shotgun at either hinge. When one breaks, the closed door sags around the 
 
 During recovery you can use the intact leaf without closing the breached one. The link returns once both leaves have recovered. Breaking a lock or hinge produces a distinct impact sound and a shower of sparks.
 
+By default, **60 seconds** after the last hinge hit, both hinges on that leaf return to full health. A sagging door eases back into place. Each leaf has its own timer. Panel and handle hits leave it running. A full breach uses the normal door recovery timer.
+
 Forced Entry leaves normal door movement up to the map. If linked doors swing in opposite directions during normal use, the optional [Double Door Fix](https://github.com/Hazardooo/sbox_double_door_fix) add-on corrects their swing. Both add-ons work independently.
 
 By default, pistols damage the door but leave its hinges intact. Turn off **Shotgun only** to allow other bullet weapons to break hinges. When a pellet hits a vulnerable hinge, that volley damages the hinges only.
@@ -93,6 +95,10 @@ On first launch, the add-on creates `sbox/data/facepunch/sandbox/forced_entry.js
 | `HingeRadius` | `5` | Hit radius around each hinge in world units, measured across the door face. |
 | `RequireBothHinges` | `true` | Turn off to detach a leaf as soon as either hinge breaks. |
 | `SagAngle` | `4` | Tilt in degrees after the first hinge breaks. Set to 0 to disable sag. |
+| `HingeAutoRepair` | `true` | Automatically repair both hinges on each leaf. |
+| `HingeRepairDelay` | `60` | Seconds before repair (1–600). The timer starts on the first hinge hit. |
+| `RestartHingeRepair` | `true` | Restart the timer on subsequent hinge hits on the same leaf. |
+| `SmoothHingeRepair` | `true` | Ease the leaf back into place after repair. Disable for instant alignment. |
 | `SoundEnabled` | `true` | Play a sound when a lock or hinge breaks. |
 | `SoundVolume` | `100` | Volume of these sounds for all players, from 0 to 100%. |
 | `EffectsEnabled` | `true` | Show sparks when a lock or hinge breaks. |

@@ -111,13 +111,25 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.sagangle" ), Group( "#forced_entry.group.hinges" ), Order( 27 ), Range( 0, 12 ), Step( 0.5f )]
     public float SagAngle { get; set; } = 4f;
 
-    [Property, Title( "#forced_entry.sound.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 28 )]
+    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.hinges" ), Order( 28 )]
+    public bool HingeAutoRepair { get; set; } = true;
+
+    [Property, Title( "#forced_entry.hingerepairdelay" ), Group( "#forced_entry.group.hinges" ), Order( 29 ), Range( 1, 600 ), Step( 1f )]
+    public float HingeRepairDelay { get; set; } = 60f;
+
+    [Property, Title( "#forced_entry.restarthingerepair" ), Group( "#forced_entry.group.hinges" ), Order( 30 )]
+    public bool RestartHingeRepair { get; set; } = true;
+
+    [Property, Title( "#forced_entry.smoothhingerepair" ), Group( "#forced_entry.group.hinges" ), Order( 31 )]
+    public bool SmoothHingeRepair { get; set; } = true;
+
+    [Property, Title( "#forced_entry.sound.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 32 )]
     public bool SoundEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.feedback" ), Order( 29 ), Range( 0, 100 ), Step( 1f )]
+    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.feedback" ), Order( 33 ), Range( 0, 100 ), Step( 1f )]
     public float SoundVolume { get; set; } = 100f;
 
-    [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 30 )]
+    [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 34 )]
     public bool EffectsEnabled { get; set; } = true;
 
     public bool CanDetach( bool shotgun )
@@ -135,6 +147,7 @@ public sealed class ForcedEntrySettings
     public void Normalize()
     {
         SoundVolume = Math.Clamp( SoundVolume, 0f, 100f );
+        HingeRepairDelay = Math.Clamp( HingeRepairDelay, 1f, 600f );
         HingeHealth = MathF.Max( 1f, HingeHealth );
         HingeRadius = MathF.Max( 0f, HingeRadius );
         SagAngle = Math.Clamp( SagAngle, 0f, 12f );
@@ -393,7 +406,11 @@ public sealed class ForcedEntryHinges
     private float lowerDamage;
     private bool tilted;
     private Transform rest;
-    private float sagStarted;
+    private float repairStart = -1f;
+    private Vector3 support;
+    private float motionStart;
+    private float startAngle;
+    private float goalAngle;
     private float lastAngle;
 
     private bool Locate( Sandbox.Mapping.Door door )
@@ -449,6 +466,9 @@ public sealed class ForcedEntryHinges
 
     public bool Damage( int target, float damage, ForcedEntrySettings settings )
     {
+        if ( settings.HingeAutoRepair && (repairStart < 0 || settings.RestartHingeRepair) )
+            repairStart = Time.Now;
+
         var fraction = damage / settings.HingeHealth;
         if ( target == 1 ) upperDamage = MathF.Min( 1f, upperDamage + fraction );
         else lowerDamage = MathF.Min( 1f, lowerDamage + fraction );
@@ -456,33 +476,79 @@ public sealed class ForcedEntryHinges
         return upperDamage >= 1 || lowerDamage >= 1;
     }
 
-    public void UpdatePose( Sandbox.Mapping.Door door, float degrees )
+    // Each leaf owns one clock. Repair never changes panel health or the breach cooldown.
+    private void TickRepair( ForcedEntrySettings settings )
     {
-        if ( upperDamage < 1 && lowerDamage < 1 ) return;
+        if ( !settings.HingeAutoRepair )
+        {
+            repairStart = -1f;
+            return;
+        }
+        if ( upperDamage == 0 && lowerDamage == 0 ) return;
+        if ( repairStart < 0 ) repairStart = Time.Now;
+        if ( Time.Now - repairStart < settings.HingeRepairDelay ) return;
+
+        upperDamage = 0f;
+        lowerDamage = 0f;
+        repairStart = -1f;
+    }
+
+    public void Tick( Sandbox.Mapping.Door door, ForcedEntrySettings settings )
+    {
+        TickRepair( settings );
+        if ( !tilted && upperDamage < 1 && lowerDamage < 1 ) return;
         if ( door.State != Sandbox.Mapping.Door.DoorState.Closed )
         {
-            // The map's door controller owns motion while opening and closing.
+            // Moving doors belong to the map controller, including during repair.
             tilted = false;
             return;
         }
-        if ( degrees == 0 )
+
+        var broken = upperDamage >= 1 || lowerDamage >= 1;
+        var degrees = broken ? settings.SagAngle : 0f;
+        if ( degrees == 0 && (!tilted || broken || !settings.SmoothHingeRepair) )
         {
             Straighten( door );
             return;
         }
+
+        // Retain the supporting pin until the return animation completes.
+        if ( broken )
+        {
+            var pinPosition = upperDamage >= 1 ? lower : upper;
+            if ( tilted && support != pinPosition ) Straighten( door );
+            support = pinPosition;
+        }
+        Animate( door, degrees );
+    }
+
+    private void Animate( Sandbox.Mapping.Door door, float degrees )
+    {
         if ( !tilted )
         {
             rest = door.LocalTransform;
-            sagStarted = Time.Now;
             lastAngle = 0f;
+            goalAngle = 0f;
             tilted = true;
         }
+        if ( goalAngle != degrees )
+        {
+            motionStart = Time.Now;
+            startAngle = lastAngle;
+            goalAngle = degrees;
+        }
 
-        var t = Math.Clamp( (Time.Now - sagStarted) / 0.32f, 0f, 1f );
-        var angle = degrees * (1f - (1f - t) * (1f - t));
+        var t = Math.Clamp( (Time.Now - motionStart) / 0.32f, 0f, 1f );
+        var angle = goalAngle + (startAngle - goalAngle) * (1f - t) * (1f - t);
+        // Restore the exact cached pose before tiny rotations fall below engine precision.
+        if ( goalAngle == 0 && angle < 0.02f )
+        {
+            Straighten( door );
+            return;
+        }
         if ( angle == lastAngle ) return;
         var pose = door.WorldTransform;
-        var pin = pose.PointToWorld( upperDamage >= 1 ? lower : upper );
+        var pin = pose.PointToWorld( support );
         var axis = pose.Rotation * normal;
         var arm = door.GetComponent<Collider>().GetWorldBounds().Center - pin;
         if ( Vector3.Dot( Vector3.Cross( axis, arm ), Vector3.Up ) > 0 ) axis = -axis;
@@ -793,7 +859,7 @@ public sealed class ForcedEntryDoor : Component
         {
             if ( !Settings.ActiveBreach || !Settings.HingesEnabled || !Settings.CanDetach( Settings.ShotgunOnlyHinges ) ||
                 !door.GetComponent<Collider>().IsValid() ) ResetHinges();
-            else hinges.UpdatePose( door, Settings.SagAngle );
+            else hinges.Tick( door, Settings );
         }
         if ( debris != null ) debris.Tick();
         if ( Remaining == 0 && (recoverAt <= 0 || !Settings.ActiveBreach) ) Restore();

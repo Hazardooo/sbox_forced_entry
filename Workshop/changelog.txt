@@ -1,4 +1,4 @@
-v1.1.0
-Forced Entry now preserves the map’s normal door swing. Double Door Fix is available separately. Breached leaves still recover independently, and the intact leaf cannot close a breached one.
+v1.2.0
+Added automatic hinge repair with an independent timer for each leaf. The host can adjust the 60-second delay, restart the timer on hinge hits and toggle smooth straightening. All four settings are available in English and Russian.
 
-При обычном открытии сохраняется направление, заданное картой. Исправление направления створок вынесено в Double Door Fix. Створки по-прежнему восстанавливаются независимо, а целой створкой нельзя закрыть выбитую.
+Добавлено автовосстановление петель с отдельным таймером для каждой створки. Хост может изменить задержку в 60 секунд, настроить сброс таймера при повторном попадании и плавное выравнивание. Все четыре настройки доступны на русском и английском языках.

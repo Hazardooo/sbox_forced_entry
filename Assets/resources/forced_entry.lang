@@ -171,5 +171,21 @@
   "effects.enabled": {
     "en": "Impact sparks",
     "ru": "Искры при разрушении"
+  },
+  "hingeautorepair": {
+    "en": "Auto-repair hinges",
+    "ru": "Автовосстановление петель"
+  },
+  "hingerepairdelay": {
+    "en": "Repair delay (s)",
+    "ru": "Задержка ремонта (с)"
+  },
+  "restarthingerepair": {
+    "en": "Restart timer on hinge hits",
+    "ru": "Сбрасывать таймер при попадании по петле"
+  },
+  "smoothhingerepair": {
+    "en": "Smooth straightening",
+    "ru": "Плавное выравнивание"
   }
 }
