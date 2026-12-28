@@ -296,7 +296,6 @@ public sealed class ForcedEntrySystem : GameObjectSystem
             var b = mate.GetComponent<ForcedEntryDoor>();
             if ( !a.IsValid() || !b.IsValid() || a.Link != null || b.Link != null ) continue;
             if ( mate.LinkedDoor.IsValid() && mate.LinkedDoor != leaf ) continue;
-            if ( leaf.State != Sandbox.Mapping.Door.DoorState.Closed || mate.State != Sandbox.Mapping.Door.DoorState.Closed ) continue;
             var link = new ForcedEntryLink();
             link.Bind( leaf, mate );
             a.Link = link;
@@ -508,20 +507,6 @@ public sealed class ForcedEntryLink
     private Sandbox.Mapping.Door second;
     private bool reverseLink;
     private int recovering;
-    private bool aligned;
-    private float angleA;
-    private float angleB;
-    private bool awayA;
-    private bool awayB;
-    private float mirror;
-
-    private Vector3 Tangent( Sandbox.Mapping.Door leaf )
-    {
-        var pivot = leaf.Pivot.IsValid() ? leaf.Pivot : leaf.GameObject;
-        var shape = leaf.GetComponent<Collider>();
-        var center = shape.IsValid() ? shape.GetWorldBounds().Center : leaf.WorldPosition;
-        return Vector3.Cross( pivot.WorldRotation.Up, center - pivot.WorldPosition ).Normal;
-    }
 
     private void Sync( Sandbox.Mapping.Door leaf )
     {
@@ -533,15 +518,6 @@ public sealed class ForcedEntryLink
         first = a;
         second = b;
         reverseLink = b.LinkedDoor == a;
-        if ( a.Mode != Sandbox.Mapping.Door.DoorMode.Rotating || b.Mode != a.Mode ) return;
-        var dot = Vector3.Dot( Tangent( a ), Tangent( b ) );
-        if ( MathF.Abs( dot ) < 0.9f ) return;
-        mirror = dot < 0 ? -1f : 1f;
-        if ( a.TargetAngle * b.TargetAngle * mirror < 0 )
-        {
-            b.TargetAngle = -b.TargetAngle;
-            Sync( b );
-        }
     }
 
     public void Suspend()
@@ -550,27 +526,8 @@ public sealed class ForcedEntryLink
         if ( recovering != 1 || !first.IsValid() || !second.IsValid() ) return;
         first.LinkedDoor = null;
         if ( reverseLink ) second.LinkedDoor = null;
-        angleA = first.TargetAngle;
-        angleB = second.TargetAngle;
-        awayA = first.OpenAwayFromPlayer;
-        awayB = second.OpenAwayFromPlayer;
         Sync( first );
         Sync( second );
-    }
-
-    public bool Align( Sandbox.Mapping.Door source, float sign )
-    {
-        if ( mirror == 0 || !first.IsValid() || !second.IsValid() ) return false;
-        if ( aligned ) return true;
-        var other = source == first ? second : first;
-        if ( other.State != Sandbox.Mapping.Door.DoorState.Closed ) return false;
-        aligned = true;
-        first.OpenAwayFromPlayer = false;
-        second.OpenAwayFromPlayer = false;
-        source.TargetAngle = sign * MathF.Abs( source.TargetAngle );
-        other.TargetAngle = sign * mirror * MathF.Abs( other.TargetAngle );
-        Sync( other );
-        return true;
     }
 
     public void Resume()
@@ -580,24 +537,13 @@ public sealed class ForcedEntryLink
         if ( first.IsValid() )
         {
             if ( second.IsValid() && !first.LinkedDoor.IsValid() ) first.LinkedDoor = second;
-            if ( aligned )
-            {
-                first.TargetAngle = angleA;
-                first.OpenAwayFromPlayer = awayA;
-            }
             Sync( first );
         }
         if ( second.IsValid() )
         {
             if ( reverseLink && first.IsValid() && !second.LinkedDoor.IsValid() ) second.LinkedDoor = first;
-            if ( aligned )
-            {
-                second.TargetAngle = angleB;
-                second.OpenAwayFromPlayer = awayB;
-            }
             Sync( second );
         }
-        aligned = false;
     }
 }
 
@@ -827,7 +773,6 @@ public sealed class ForcedEntryDoor : Component
         if ( MathF.Abs( side ) < 0.001f ) return;
 
         var sign = side > 0 ? 1f : -1f;
-        if ( suspended && Link.Align( door, sign ) ) return;
         oldOpenAway = door.OpenAwayFromPlayer;
         oldAngle = door.TargetAngle;
         changedDirection = true;

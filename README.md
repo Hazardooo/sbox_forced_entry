@@ -34,7 +34,9 @@ By default, the loose panel disappears after 15 seconds and the original door re
 
 Aim a shotgun at either hinge. When one breaks, the closed door sags around the remaining hinge. Break the second hinge on the same leaf to knock it free, even at full door health. Either order works. Each leaf of a double door has its own hinges and recovery timer.
 
-Linked leaves swing in the same direction. During recovery you can use the intact leaf independently without closing the breached one. Breaking a lock or hinge produces a distinct impact sound and a shower of sparks.
+During recovery you can use the intact leaf without closing the breached one. The link returns once both leaves have recovered. Breaking a lock or hinge produces a distinct impact sound and a shower of sparks.
+
+Forced Entry leaves normal door movement up to the map. If linked doors swing in opposite directions during normal use, the optional [Double Door Fix](https://github.com/Hazardooo/sbox_double_door_fix) add-on corrects their swing. Both add-ons work independently.
 
 By default, pistols damage the door but leave its hinges intact. Turn off **Shotgun only** to allow other bullet weapons to break hinges. When a pellet hits a vulnerable hinge, that volley damages the hinges only.
 
