@@ -17,6 +17,7 @@
   },
   "Metadata": {
     "ParentPackage": "facepunch.sandbox",
-    "StartupScene": "scenes/minimal.scene"
+    "StartupScene": "scenes/minimal.scene",
+    "WorkshopId": 3864966929
   }
 }

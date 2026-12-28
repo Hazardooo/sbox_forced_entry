@@ -1,5 +1,6 @@
 # Forced Entry
 
+[![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864966929)
 [![CI](https://github.com/Hazardooo/sbox_forced_entry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hazardooo/sbox_forced_entry/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Hazardooo/sbox_forced_entry?label=release)](https://github.com/Hazardooo/sbox_forced_entry/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

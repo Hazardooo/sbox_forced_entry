@@ -1,0 +1,4 @@
+v1.1.0
+Forced Entry now preserves the map’s normal door swing. Double Door Fix is available separately. Breached leaves still recover independently, and the intact leaf cannot close a breached one.
+
+При обычном открытии сохраняется направление, заданное картой. Исправление направления створок вынесено в Double Door Fix. Створки по-прежнему восстанавливаются независимо, а целой створкой нельзя закрыть выбитую.
