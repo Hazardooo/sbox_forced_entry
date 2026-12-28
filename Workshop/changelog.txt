@@ -1,4 +1,4 @@
-v1.2.0
-Added automatic hinge repair with an independent timer for each leaf. The host can adjust the 60-second delay, restart the timer on hinge hits and toggle smooth straightening. All four settings are available in English and Russian.
+v1.3.0
+Added automatic detection of third-party shotguns. Only shotguns can damage hinges. Locked doors now follow the same breach rules as unlocked doors. Removed the BreachLockedDoors and ShotgunOnlyHinges settings.
 
-Добавлено автовосстановление петель с отдельным таймером для каждой створки. Хост может изменить задержку в 60 секунд, настроить сброс таймера при повторном попадании и плавное выравнивание. Все четыре настройки доступны на русском и английском языках.
+Добавлено автоматическое распознавание дробовиков из других аддонов. Только дробовики могут повреждать петли. Запертые двери теперь взламываются по тем же правилам, что и незапертые. Удалены настройки BreachLockedDoors и ShotgunOnlyHinges.

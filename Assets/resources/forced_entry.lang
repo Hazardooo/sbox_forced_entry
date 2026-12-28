@@ -24,10 +24,6 @@
     "en": "Recovery time (s)",
     "ru": "Восстановление, с"
   },
-  "locked": {
-    "en": "Breach locked doors",
-    "ru": "Взлом запертых дверей"
-  },
   "direction": {
     "en": "Open in the direction of impact",
     "ru": "Открывать по направлению удара"
@@ -131,10 +127,6 @@
   "hingesenabled": {
     "en": "Breakable hinges",
     "ru": "Разрушение петель"
-  },
-  "shotgunonlyhinges": {
-    "en": "Shotgun only",
-    "ru": "Только дробовиком"
   },
   "hingehealth": {
     "en": "Health per hinge",

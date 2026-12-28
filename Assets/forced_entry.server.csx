@@ -39,9 +39,6 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.recovery" ), Group( "#forced_entry.group.general" ), Order( 2 ), Range( 0, 300 ), Step( 1f )]
     public float Recovery { get; set; } = 30f;
 
-    [Property, Title( "#forced_entry.locked" ), Group( "#forced_entry.group.general" ), Order( 3 )]
-    public bool BreachLockedDoors { get; set; } = true;
-
     [Property, Title( "#forced_entry.direction" ), Group( "#forced_entry.group.general" ), Order( 4 )]
     public bool DirectionalOpening { get; set; } = true;
 
@@ -96,9 +93,6 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.hinges" ), Order( 22 )]
     public bool HingesEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.shotgunonlyhinges" ), Group( "#forced_entry.group.hinges" ), Order( 23 )]
-    public bool ShotgunOnlyHinges { get; set; } = true;
-
     [Property, Title( "#forced_entry.hingehealth" ), Group( "#forced_entry.group.hinges" ), Order( 24 ), Range( 1, 200 ), Step( 1f )]
     public float HingeHealth { get; set; } = 20f;
 
@@ -132,15 +126,20 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 34 )]
     public bool EffectsEnabled { get; set; } = true;
 
-    public bool CanDetach( bool shotgun )
+    private bool CanDetach()
     {
-        return DetachEnabled && Mode != ForcedEntryMode.Classic && (!shotgun || ShotgunDetachEnabled);
+        return DetachEnabled && Mode != ForcedEntryMode.Classic;
     }
 
-    public bool ShouldDetach( bool shotgun, bool hingesBroken, float blastDamage )
+    public bool CanDamageHinges()
     {
-        if ( !CanDetach( shotgun ) ) return false;
-        if ( hingesBroken ) return true;
+        return HingesEnabled && ShotgunDetachEnabled && CanDetach();
+    }
+
+    public bool ShouldDetach( bool hingesBroken, float blastDamage )
+    {
+        if ( hingesBroken ) return CanDamageHinges();
+        if ( !CanDetach() ) return false;
         return blastDamage > 0 && (Mode == ForcedEntryMode.Physics || blastDamage >= DetachThreshold);
     }
 
@@ -652,6 +651,25 @@ public sealed class ForcedEntryFeedback
     }
 }
 
+// Classify the attack on the host. A display name or pellet count alone is ambiguous.
+public static class ForcedEntryWeaponClassifier
+{
+    public static bool IsShotgun( GameObject source )
+    {
+        if ( !source.IsValid() ) return false;
+        if ( source.Tags.Has( "shotgun" ) ) return true;
+
+        var weapon = source.GetComponentInParent<BaseCombatWeapon>( true );
+        if ( !weapon.IsValid() ) return false;
+        if ( weapon is ShotgunWeapon ) return true;
+        if ( weapon.GameObject != source && weapon.GameObject.Tags.Has( "shotgun" ) ) return true;
+        if ( weapon.AttackDamageTags != null && weapon.AttackDamageTags.Contains( "shotgun" ) ) return true;
+        var ammo = weapon.PrimaryAmmoType;
+        if ( ammo != null && ammo.ResourcePath == "ammo/shotgun.ammo" ) return true;
+        return weapon.HoldType == "shotgun" && weapon.Ballistics.Pellets > 1;
+    }
+}
+
 public sealed class ForcedEntryDoor : Component
 {
     public ForcedEntrySettings Settings { get; set; }
@@ -701,7 +719,7 @@ public sealed class ForcedEntryDoor : Component
     {
         if ( !Networking.IsHost || !door.IsValid() || Remaining <= 0 ) return;
         if ( !float.IsFinite( hit.Damage ) || hit.Damage <= 0 ) return;
-        if ( !Settings.ActiveBreach || (door.IsLocked && !Settings.BreachLockedDoors) ) return;
+        if ( !Settings.ActiveBreach ) return;
         if ( hit.Tags.Contains( "melee" ) ) return;
 
         var blast = hit.IsExplosion || hit.Tags.Contains( "explosion" );
@@ -709,11 +727,16 @@ public sealed class ForcedEntryDoor : Component
         {
             if ( !Settings.ExplosionEnabled || hit.Damage < Settings.MinimumExplosionDamage ) return;
         }
-        else if ( !Settings.BulletEnabled || !hit.Tags.Contains( "bullet" ) ) return;
+        else if ( !Settings.BulletEnabled ) return;
 
         var damage = hit.Damage * (blast ? Settings.ExplosionDamageMultiplier : Settings.BulletDamageMultiplier);
         if ( damage <= 0 || !float.IsFinite( damage ) ) return;
-        var shotgun = !blast && hit.Weapon.IsValid() && hit.Weapon.GetComponent<ShotgunWeapon>().IsValid();
+        var shotgun = !blast && hit.Tags.Contains( "shotgun" );
+        if ( !blast && !shotgun )
+        {
+            if ( !hit.Tags.Contains( "bullet" ) ) return;
+            shotgun = ForcedEntryWeaponClassifier.IsShotgun( hit.Weapon );
+        }
         if ( pendingVolley && (!shotgun || volleyWeapon != hit.Weapon || volleyTime != Time.Now) )
         {
             FinishVolley();
@@ -732,8 +755,7 @@ public sealed class ForcedEntryDoor : Component
             finalHit = hit;
         }
 
-        if ( !blast && Settings.HingesEnabled && Settings.CanDetach( shotgun ) &&
-            (shotgun || !Settings.ShotgunOnlyHinges) && door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating )
+        if ( shotgun && Settings.CanDamageHinges() && door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating )
         {
             if ( hinges == null ) hinges = new ForcedEntryHinges();
             var target = hinges.Target( door, hit.Position, Settings.HingeRadius );
@@ -742,12 +764,8 @@ public sealed class ForcedEntryDoor : Component
                 var intact = !hinges.IsBroken( target );
                 brokenHinges = hinges.Damage( target, damage, Settings );
                 if ( intact && hinges.IsBroken( target ) ) feedback.Play( Settings, hit, true );
-                if ( shotgun )
-                {
-                    hingeShot = true;
-                    finalHit = hit;
-                }
-                else if ( brokenHinges ) Breach( hit, 0f, false );
+                hingeShot = true;
+                finalHit = hit;
                 return;
             }
         }
@@ -760,7 +778,7 @@ public sealed class ForcedEntryDoor : Component
             return;
         }
         Remaining = MathF.Max( 0f, Remaining - dealt );
-        if ( Remaining <= 0 ) Breach( hit, blast ? damage : 0f, false );
+        if ( Remaining <= 0 ) Breach( hit, blast ? damage : 0f );
     }
 
     private void FinishVolley()
@@ -770,7 +788,7 @@ public sealed class ForcedEntryDoor : Component
         if ( Settings.ActiveBreach )
         {
             if ( !hingeShot ) Remaining = MathF.Max( 0f, Remaining - volleyDamage );
-            if ( brokenHinges || Remaining <= 0 ) Breach( finalHit, 0f, true );
+            if ( brokenHinges || Remaining <= 0 ) Breach( finalHit, 0f );
         }
         finalHit = default;
     }
@@ -782,7 +800,7 @@ public sealed class ForcedEntryDoor : Component
         brokenHinges = false;
     }
 
-    private void Breach( DamageInfo hit, float blastDamage, bool shotgun )
+    private void Breach( DamageInfo hit, float blastDamage )
     {
         var blast = blastDamage > 0;
         Remaining = 0f;
@@ -797,7 +815,7 @@ public sealed class ForcedEntryDoor : Component
         door.IsLocked = false;
         recoverAt = Settings.Recovery;
         // A sagging corner can intersect the frame. Start the free body in its fitted pose.
-        var detach = door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating && Settings.ShouldDetach( shotgun, brokenHinges, blastDamage );
+        var detach = door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating && Settings.ShouldDetach( brokenHinges, blastDamage );
         var hingeRelease = brokenHinges;
         ResetHinges();
         if ( detach )
@@ -857,7 +875,7 @@ public sealed class ForcedEntryDoor : Component
         if ( pendingVolley ) FinishVolley();
         if ( hinges != null )
         {
-            if ( !Settings.ActiveBreach || !Settings.HingesEnabled || !Settings.CanDetach( Settings.ShotgunOnlyHinges ) ||
+            if ( !Settings.ActiveBreach || !Settings.CanDamageHinges() ||
                 !door.GetComponent<Collider>().IsValid() ) ResetHinges();
             else hinges.Tick( door, Settings );
         }
