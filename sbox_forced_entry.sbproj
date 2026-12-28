@@ -1,0 +1,22 @@
+{
+  "Title": "Forced Entry",
+  "Type": "addon",
+  "Org": "local",
+  "OrgTitle": null,
+  "Ident": "sbox_forced_entry",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": "forced_entry.server.csx",
+  "PublishUsedAssetsOnly": true,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": null,
+  "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
+  "Metadata": {
+    "ParentPackage": "facepunch.sandbox",
+    "StartupScene": "scenes/minimal.scene"
+  }
+}

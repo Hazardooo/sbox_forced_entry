@@ -1,0 +1,175 @@
+{
+  "@prefix": "forced_entry",
+  "group.general": {
+    "en": "General",
+    "ru": "Общие"
+  },
+  "group.bullets": {
+    "en": "Gunfire",
+    "ru": "Выстрелы"
+  },
+  "group.explosions": {
+    "en": "Explosions",
+    "ru": "Взрывы"
+  },
+  "enabled": {
+    "en": "Enable door breaching",
+    "ru": "Включить взлом"
+  },
+  "health": {
+    "en": "Door health",
+    "ru": "Здоровье двери"
+  },
+  "recovery": {
+    "en": "Recovery time (s)",
+    "ru": "Восстановление, с"
+  },
+  "locked": {
+    "en": "Breach locked doors",
+    "ru": "Взлом запертых дверей"
+  },
+  "direction": {
+    "en": "Open in the direction of impact",
+    "ru": "Открывать по направлению удара"
+  },
+  "bullet.enabled": {
+    "en": "Bullet damage",
+    "ru": "Урон от пуль"
+  },
+  "bullet.multiplier": {
+    "en": "Damage multiplier",
+    "ru": "Множитель урона"
+  },
+  "bullet.speed": {
+    "en": "Opening speed",
+    "ru": "Скорость открытия"
+  },
+  "handle.multiplier": {
+    "en": "Handle damage multiplier",
+    "ru": "Множитель урона по ручке"
+  },
+  "handle.radius": {
+    "en": "Handle hit radius",
+    "ru": "Радиус ручки"
+  },
+  "blast.enabled": {
+    "en": "Explosion damage",
+    "ru": "Урон от взрывов"
+  },
+  "blast.multiplier": {
+    "en": "Explosion damage multiplier",
+    "ru": "Множитель взрывного урона"
+  },
+  "blast.speed": {
+    "en": "Opening speed after a blast",
+    "ru": "Скорость после взрыва"
+  },
+  "blast.minimum": {
+    "en": "Minimum blast damage",
+    "ru": "Минимальный урон взрыва"
+  },
+  "apply": {
+    "en": "Apply",
+    "ru": "Применить"
+  },
+  "defaults": {
+    "en": "Restore defaults",
+    "ru": "По умолчанию"
+  },
+  "saved": {
+    "en": "Settings saved",
+    "ru": "Настройки сохранены"
+  },
+  "pending": {
+    "en": "Select Apply to save changes",
+    "ru": "Нажмите «Применить» для сохранения"
+  },
+  "mode": {
+    "en": "Breach mode",
+    "ru": "Режим взлома"
+  },
+  "detachenabled": {
+    "en": "Allow doors to come off hinges",
+    "ru": "Разрешить срыв с петель"
+  },
+  "shotgundetachenabled": {
+    "en": "Allow shotgun hits on hinges",
+    "ru": "Повреждение петель дробовиком"
+  },
+  "detachthreshold": {
+    "en": "Hybrid blast threshold",
+    "ru": "Порог взрыва в гибридном режиме"
+  },
+  "launchmultiplier": {
+    "en": "Launch force multiplier",
+    "ru": "Множитель силы отлёта"
+  },
+  "impactdamageenabled": {
+    "en": "Damage on impact",
+    "ru": "Урон при столкновении"
+  },
+  "debrislifetime": {
+    "en": "Detached door lifetime (s)",
+    "ru": "Время жизни полотна, с"
+  },
+  "group.physics": {
+    "en": "Door physics",
+    "ru": "Физика дверей"
+  },
+  "classic": {
+    "en": "Classic",
+    "ru": "Классический"
+  },
+  "physics": {
+    "en": "Physics",
+    "ru": "Физический"
+  },
+  "hybrid": {
+    "en": "Hybrid",
+    "ru": "Гибридный"
+  },
+  "hingesenabled": {
+    "en": "Breakable hinges",
+    "ru": "Разрушение петель"
+  },
+  "shotgunonlyhinges": {
+    "en": "Shotgun only",
+    "ru": "Только дробовиком"
+  },
+  "hingehealth": {
+    "en": "Health per hinge",
+    "ru": "Здоровье каждой петли"
+  },
+  "hingeradius": {
+    "en": "Hinge hit radius",
+    "ru": "Радиус попадания по петле"
+  },
+  "requirebothhinges": {
+    "en": "Require both hinges",
+    "ru": "Требовать обе петли"
+  },
+  "sagangle": {
+    "en": "Sag angle (°)",
+    "ru": "Угол провисания (°)"
+  },
+  "group.hinges": {
+    "en": "Hinges",
+    "ru": "Петли"
+  },
+  "group.feedback": {
+    "en": "Sound and effects",
+    "ru": "Звук и эффекты"
+  },
+  "sound.enabled": {
+    "en": "Lock and hinge sounds",
+    "ru": "Звуки замка и петель"
+  },
+  "sound.volume": {
+    "en": "Sound volume (%)",
+    "ru": "Громкость звука (%)"
+  },
+  "effects.enabled": {
+    "en": "Impact sparks",
+    "ru": "Искры при разрушении"
+  }
+}
