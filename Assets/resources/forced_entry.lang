@@ -41,12 +41,12 @@
     "ru": "Скорость открытия"
   },
   "handle.multiplier": {
-    "en": "Handle damage multiplier",
-    "ru": "Множитель урона по ручке"
+    "en": "Lock damage multiplier",
+    "ru": "Множитель урона по замку"
   },
   "handle.radius": {
-    "en": "Handle hit radius",
-    "ru": "Радиус ручки"
+    "en": "Lock hit radius",
+    "ru": "Радиус попадания в замок"
   },
   "blast.enabled": {
     "en": "Explosion damage",

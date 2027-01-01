@@ -744,7 +744,7 @@ public sealed class ForcedEntryDoor : Component
         }
 
         // All pellets from a hinge shot count toward the individual hinges they hit.
-        // Stray pellets in that volley must not also trigger a normal panel breach.
+        // A volley that damages hinges cannot also break the lock.
         if ( shotgun && !pendingVolley )
         {
             pendingVolley = true;
@@ -752,7 +752,6 @@ public sealed class ForcedEntryDoor : Component
             volleyTime = Time.Now;
             volleyDamage = 0f;
             hingeShot = false;
-            finalHit = hit;
         }
 
         if ( shotgun && Settings.CanDamageHinges() && door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating )
@@ -770,10 +769,12 @@ public sealed class ForcedEntryDoor : Component
             }
         }
 
-        var handle = !blast && IsHandle( hit.Position );
-        var dealt = handle ? damage * Settings.Multiplier : damage;
+        if ( !blast && !IsLockHit( hit.Position ) ) return;
+        var dealt = blast ? damage : damage * Settings.Multiplier;
         if ( shotgun )
         {
+            if ( hingeShot ) return;
+            finalHit = hit;
             volleyDamage += dealt;
             return;
         }
@@ -922,26 +923,47 @@ public sealed class ForcedEntryDoor : Component
         if ( ownsReceiver ) receiver.Destroy();
     }
 
-    private bool IsHandle( Vector3 point )
+    private bool IsLockHit( Vector3 point )
     {
+        if ( Settings.Radius <= 0 ) return false;
+        var shape = door.GetComponent<Collider>();
+        if ( !shape.IsValid() ) return false;
+        var size = shape.LocalBounds.Size;
+        var normal = door.WorldRotation * (size.y > size.x ? Vector3.Forward : Vector3.Left);
+        return HitsMarker( "lock", point, normal ) ?? HitsMarker( "handle", point, normal ) ?? false;
+    }
+
+    // Null means the marker is absent. A miss on an explicit lock must not fall back to the handle.
+    private bool? HitsMarker( string name, Vector3 point, Vector3 normal )
+    {
+        bool? result = null;
         foreach ( var child in GameObject.Children )
         {
-            if ( child.Name.ToLowerInvariant() == "handle" && child.WorldPosition.Distance( point ) <= Settings.Radius )
-                return true;
+            if ( child.Name.ToLowerInvariant() != name ) continue;
+            result = false;
+            if ( InLockRadius( point - child.WorldPosition, normal ) ) return true;
         }
 
         foreach ( var renderer in GetComponentsInChildren<ModelRenderer>( true ) )
         {
-            if ( renderer is SkinnedModelRenderer skin && skin.TryGetBoneTransform( "handle", out var bone ) )
+            if ( renderer is SkinnedModelRenderer skin && skin.TryGetBoneTransform( name, out var bone ) )
             {
-                if ( bone.Position.Distance( point ) <= Settings.Radius ) return true;
+                result = false;
+                if ( InLockRadius( point - bone.Position, normal ) ) return true;
             }
             var model = renderer.Model;
             if ( model == null ) continue;
-            var attachment = model.GetAttachment( "handle" );
-            if ( attachment.HasValue && renderer.WorldTransform.PointToWorld( attachment.Value.Position ).Distance( point ) <= Settings.Radius )
-                return true;
+            var attachment = model.GetAttachment( name );
+            if ( !attachment.HasValue ) continue;
+            result = false;
+            if ( InLockRadius( point - renderer.WorldTransform.PointToWorld( attachment.Value.Position ), normal ) ) return true;
         }
-        return false;
+        return result;
+    }
+
+    private bool InLockRadius( Vector3 offset, Vector3 normal )
+    {
+        // Ignore panel thickness so the lock works from either side.
+        return (offset - normal * Vector3.Dot( offset, normal )).Length <= Settings.Radius;
     }
 }

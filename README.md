@@ -7,13 +7,14 @@
 
 **English** · [Русский](README.ru.md)
 
-Shoot the handle to force a locked door open, or use one well-placed blast to breach several doors at once. Forced Entry brings door breaching to Sandbox in s&box, with shared damage and independent recovery timers in multiplayer.
+Breach doors in Sandbox for s&box by shooting the lock, taking out the hinges with a shotgun, or using explosives. **Shots to the panel deal no damage.** In multiplayer, everyone contributes to the damage and each door recovers independently.
 
 ## How to play
 
 Enable **Forced Entry** in the Sandbox add-on list and start a map with interactive doors. Use your usual weapons. No extra key bindings are required.
 
-- **Aim for the handle.** Each door starts with 100 health. Bullets that hit the handle deal double damage by default. Melee attacks don't count.
+- **Shoot the lock from either side.** If the map has no separate lock marker, aim for the handle. Doors start with 100 health and lock hits deal double damage by default. Melee attacks don't count.
+- **Shoot both hinges with a shotgun.** A closed door sags when the first hinge breaks. The second releases the door even if the lock is intact.
 - **Use explosives.** A grenade or dynamite can breach several nearby doors. Distance and solid cover reduce the damage from standard Sandbox explosives.
 - **Choose your angle.** The final hit determines which way a hinged door swings. It opens in the direction of the shot or away from the blast. Sliding doors follow their tracks.
 
@@ -27,7 +28,7 @@ When a door runs out of health, the selected mode determines what happens next.
 - **Physics** sends the door flying when an explosion depletes its health or you break the hinges.
 - **Hybrid** is the default. An explosion must deplete the door’s health and deal at least 75 damage in one blast to tear it free. A weaker finishing blast breaks the lock. You can also shoot the hinges.
 
-Shots to the panel or handle can break the lock. Even with a shotgun at point-blank range, the door stays on its hinges. Sliding doors stay on their tracks.
+Shots to the panel deal no damage. Shooting the lock opens the door on its hinges. Sliding doors stay on their tracks.
 
 By default, the loose panel disappears after 15 seconds and the original door returns after 30 seconds.
 
@@ -37,7 +38,7 @@ Aim a shotgun at either hinge. When one breaks, the closed door sags around the 
 
 During recovery you can use the intact leaf without closing the breached one. The link returns once both leaves have recovered. Breaking a lock or hinge produces a distinct impact sound and a shower of sparks.
 
-By default, **60 seconds** after the last hinge hit, both hinges on that leaf return to full health. A sagging door eases back into place. Each leaf has its own timer. Panel and handle hits leave it running. A full breach uses the normal door recovery timer.
+By default, **60 seconds** after the last hinge hit, both hinges on that leaf return to full health. A sagging door eases back into place. Each leaf has its own timer. Panel and lock hits leave it running. A full breach uses the normal door recovery timer.
 
 Forced Entry leaves normal door movement up to the map. If linked doors swing in opposite directions during normal use, the optional [Double Door Fix](https://github.com/Hazardooo/sbox_double_door_fix) add-on corrects their swing. Both add-ons work independently.
 
@@ -54,7 +55,7 @@ Hold **Q** to open the spawn menu, then go to **Settings → Server → Forced E
 | Section | What you can change |
 | --- | --- |
 | General | Enable breaching, set door health and recovery time, or let the map choose the opening direction. |
-| Gunfire | Toggle bullet damage, adjust damage and opening speed, and set the handle bonus and hit radius. |
+| Gunfire | Toggle bullet damage, adjust damage and opening speed, and set the lock multiplier and hit radius. |
 | Explosions | Toggle blast damage, adjust its multiplier and opening speed, and set the minimum damage a blast must deal to count. |
 | Door physics | Choose a mode, allow shotgun damage to hinges, and adjust the blast threshold, launch force, impact damage, and panel lifetime. |
 | Hinges | Set hinge health, hit radius, required hinges, sag and automatic repair. |
@@ -75,10 +76,10 @@ On first launch, the add-on creates `sbox/data/facepunch/sandbox/forced_entry.js
 | `Recovery` | `30` | Seconds before the door can be used or breached again. |
 | `DirectionalOpening` | `true` | Open hinged doors away from the shot or blast. Set to `false` to use the map’s opening direction. |
 | `BulletEnabled` | `true` | Allow bullets to damage doors. |
-| `BulletDamageMultiplier` | `1` | Scale bullet damage before applying the handle bonus. |
+| `BulletDamageMultiplier` | `1` | Scale bullet damage before applying the lock multiplier. |
 | `Speed` | `500` | Opening speed when a bullet breaches the door. |
-| `Multiplier` | `2` | Additional damage multiplier for bullets that hit the handle. |
-| `Radius` | `5` | Maximum distance from the handle for the bonus, in world units. |
+| `Multiplier` | `2` | Additional damage multiplier for bullets that hit the lock. |
+| `Radius` | `5` | Lock hit radius in the plane of the door, in world units. |
 | `ExplosionEnabled` | `true` | Allow explosions to damage doors. |
 | `ExplosionDamageMultiplier` | `1.5` | Scale blast damage received by the door. |
 | `ExplosionOpenSpeed` | `800` | Opening speed when a blast breaches the door. |
@@ -107,6 +108,16 @@ Opening speed is measured in degrees per second for hinged doors and world units
 
 For example, with 100 health and a 1.5× blast multiplier, 67 damage is enough to breach a door in one blast. Set `"MinimumExplosionDamage": 67` to prevent weaker blasts from adding up.
 
+## Test doors in the editor
+
+Open the [startup scene](Assets/scenes/minimal.scene) in the s&box editor. Three locked doors face the spawn point. Shoot the center of each panel first. All three should stay closed.
+
+| Door | What to test |
+|---|---|
+| Blue | Shoot the yellow lock marker (`lock`) from either side. The door should swing open when its health reaches zero. |
+| Green | Shoot the yellow handle marker (`handle`). It serves as the target when the lock marker is missing. |
+| Red | There is no lock or handle marker. In Hybrid mode, shoot both orange hinges with a shotgun or use explosives. |
+
 ## Map compatibility
 
-Forced Entry works with standard Sandbox doors (`Sandbox.Mapping.Door`) that have a collider on the door itself. Decorative doors and custom door controllers aren't supported. The handle bonus requires a bone, attachment, or direct child named `handle`. Doors without one still take normal damage.
+Forced Entry works with standard Sandbox doors (`Sandbox.Mapping.Door`) that have a collider on the door itself. Decorative doors and custom door controllers aren't supported. A bone, attachment, or direct child named `lock` marks the target on both sides of the door. If absent, the add-on uses `handle`. Doors with neither marker can still be breached with explosives or by destroying the hinges.
