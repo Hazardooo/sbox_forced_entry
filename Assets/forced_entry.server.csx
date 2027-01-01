@@ -30,110 +30,89 @@ public enum ForcedEntryMode
 
 public sealed class ForcedEntrySettings
 {
-    [Property, Title( "#forced_entry.enabled" ), Group( "#forced_entry.group.general" ), Order( 0 )]
+    [Property, Title( "#forced_entry.enabled" ), Group( "#forced_entry.group.basic" ), Order( 0 )]
     public bool ActiveBreach { get; set; } = true;
 
-    [Property, Title( "#forced_entry.health" ), Group( "#forced_entry.group.general" ), Order( 1 ), Range( 1, 1000 ), Step( 1f )]
-    public float InitialHealth { get; set; } = 100f;
-
-    [Property, Title( "#forced_entry.recovery" ), Group( "#forced_entry.group.general" ), Order( 2 ), Range( 0, 300 ), Step( 1f )]
-    public float Recovery { get; set; } = 30f;
-
-    [Property, Title( "#forced_entry.direction" ), Group( "#forced_entry.group.general" ), Order( 4 )]
-    public bool DirectionalOpening { get; set; } = true;
-
-    [Property, Title( "#forced_entry.bullet.enabled" ), Group( "#forced_entry.group.bullets" ), Order( 5 )]
-    public bool BulletEnabled { get; set; } = true;
-
-    [Property, Title( "#forced_entry.bullet.multiplier" ), Group( "#forced_entry.group.bullets" ), Order( 6 ), Range( 0, 10 ), Step( 0.1f )]
-    public float BulletDamageMultiplier { get; set; } = 1f;
-
-    [Property, Title( "#forced_entry.bullet.speed" ), Group( "#forced_entry.group.bullets" ), Order( 7 ), Range( 1, 2000 ), Step( 1f )]
-    public float Speed { get; set; } = 500f;
-
-    [Property, Title( "#forced_entry.handle.multiplier" ), Group( "#forced_entry.group.bullets" ), Order( 8 ), Range( 0, 10 ), Step( 0.1f )]
-    public float Multiplier { get; set; } = 2f;
-
-    [Property, Title( "#forced_entry.handle.radius" ), Group( "#forced_entry.group.bullets" ), Order( 9 ), Range( 0, 50 ), Step( 0.5f )]
-    public float Radius { get; set; } = 5f;
-
-    [Property, Title( "#forced_entry.blast.enabled" ), Group( "#forced_entry.group.explosions" ), Order( 10 )]
-    public bool ExplosionEnabled { get; set; } = true;
-
-    [Property, Title( "#forced_entry.blast.multiplier" ), Group( "#forced_entry.group.explosions" ), Order( 11 ), Range( 0, 10 ), Step( 0.1f )]
-    public float ExplosionDamageMultiplier { get; set; } = 1.5f;
-
-    [Property, Title( "#forced_entry.blast.speed" ), Group( "#forced_entry.group.explosions" ), Order( 12 ), Range( 1, 2000 ), Step( 1f )]
-    public float ExplosionOpenSpeed { get; set; } = 800f;
-
-    [Property, Title( "#forced_entry.blast.minimum" ), Group( "#forced_entry.group.explosions" ), Order( 13 ), Range( 0, 500 ), Step( 1f )]
-    public float MinimumExplosionDamage { get; set; } = 0f;
-
-    [Property, Title( "#forced_entry.mode" ), Group( "#forced_entry.group.physics" ), Order( 14 )]
+    [Property, Title( "#forced_entry.mode" ), Group( "#forced_entry.group.basic" ), Order( 1 )]
     public ForcedEntryMode Mode { get; set; } = ForcedEntryMode.Hybrid;
 
-    [Property, Title( "#forced_entry.detachenabled" ), Group( "#forced_entry.group.physics" ), Order( 15 )]
-    public bool DetachEnabled { get; set; } = true;
+    [Property, Title( "#forced_entry.health" ), Group( "#forced_entry.group.basic" ), Order( 2 ), Range( 1, 1000 ), Step( 1f )]
+    public float InitialHealth { get; set; } = 100f;
 
-    [Property, Title( "#forced_entry.shotgundetachenabled" ), Group( "#forced_entry.group.physics" ), Order( 16 )]
-    public bool ShotgunDetachEnabled { get; set; } = true;
-
-    [Property, Title( "#forced_entry.detachthreshold" ), Group( "#forced_entry.group.physics" ), Order( 17 ), Range( 0, 500 ), Step( 1f )]
-    public float DetachThreshold { get; set; } = 75f;
-
-    [Property, Title( "#forced_entry.launchmultiplier" ), Group( "#forced_entry.group.physics" ), Order( 19 ), Range( 0, 5 ), Step( 0.1f )]
-    public float LaunchMultiplier { get; set; } = 1f;
-
-    [Property, Title( "#forced_entry.impactdamageenabled" ), Group( "#forced_entry.group.physics" ), Order( 20 )]
-    public bool ImpactDamageEnabled { get; set; } = false;
-
-    [Property, Title( "#forced_entry.debrislifetime" ), Group( "#forced_entry.group.physics" ), Order( 21 ), Range( 0, 300 ), Step( 1f )]
-    public float DebrisLifetime { get; set; } = 15f;
-
-    [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.hinges" ), Order( 22 )]
-    public bool HingesEnabled { get; set; } = true;
-
-    [Property, Title( "#forced_entry.hingehealth" ), Group( "#forced_entry.group.hinges" ), Order( 24 ), Range( 1, 200 ), Step( 1f )]
+    [Property, Title( "#forced_entry.hingehealth" ), Group( "#forced_entry.group.basic" ), Order( 3 ), Range( 1, 200 ), Step( 1f )]
     public float HingeHealth { get; set; } = 20f;
 
-    [Property, Title( "#forced_entry.hingeradius" ), Group( "#forced_entry.group.hinges" ), Order( 25 ), Range( 0, 20 ), Step( 0.5f )]
-    public float HingeRadius { get; set; } = 5f;
+    [Property, Title( "#forced_entry.recovery" ), Group( "#forced_entry.group.basic" ), Order( 4 ), Range( 0, 300 ), Step( 1f )]
+    public float Recovery { get; set; } = 30f;
 
-    [Property, Title( "#forced_entry.requirebothhinges" ), Group( "#forced_entry.group.hinges" ), Order( 26 )]
-    public bool RequireBothHinges { get; set; } = true;
-
-    [Property, Title( "#forced_entry.sagangle" ), Group( "#forced_entry.group.hinges" ), Order( 27 ), Range( 0, 12 ), Step( 0.5f )]
-    public float SagAngle { get; set; } = 4f;
-
-    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.hinges" ), Order( 28 )]
-    public bool HingeAutoRepair { get; set; } = true;
-
-    [Property, Title( "#forced_entry.hingerepairdelay" ), Group( "#forced_entry.group.hinges" ), Order( 29 ), Range( 1, 600 ), Step( 1f )]
+    [Property, Title( "#forced_entry.hingerepairdelay" ), Group( "#forced_entry.group.basic" ), Order( 5 ), Range( 1, 600 ), Step( 1f )]
     public float HingeRepairDelay { get; set; } = 60f;
 
-    [Property, Title( "#forced_entry.restarthingerepair" ), Group( "#forced_entry.group.hinges" ), Order( 30 )]
-    public bool RestartHingeRepair { get; set; } = true;
+    [Property, Title( "#forced_entry.launchmultiplier" ), Group( "#forced_entry.group.basic" ), Order( 6 ), Range( 0, 5 ), Step( 0.1f )]
+    public float LaunchMultiplier { get; set; } = 1f;
 
-    [Property, Title( "#forced_entry.smoothhingerepair" ), Group( "#forced_entry.group.hinges" ), Order( 31 )]
-    public bool SmoothHingeRepair { get; set; } = true;
-
-    [Property, Title( "#forced_entry.sound.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 32 )]
+    [Property, Title( "#forced_entry.sound.enabled" ), Group( "#forced_entry.group.basic" ), Order( 7 )]
     public bool SoundEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.feedback" ), Order( 33 ), Range( 0, 100 ), Step( 1f )]
-    public float SoundVolume { get; set; } = 100f;
-
-    [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.feedback" ), Order( 34 )]
+    [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.basic" ), Order( 8 )]
     public bool EffectsEnabled { get; set; } = true;
+
+    [Property, Title( "#forced_entry.bullet.enabled" ), Group( "#forced_entry.group.advanced" ), Order( 9 )]
+    public bool BulletEnabled { get; set; } = true;
+
+    [Property, Title( "#forced_entry.bullet.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 10 ), Range( 0, 10 ), Step( 0.1f )]
+    public float BulletDamageMultiplier { get; set; } = 1f;
+
+    [Property, Title( "#forced_entry.bullet.speed" ), Group( "#forced_entry.group.advanced" ), Order( 11 ), Range( 1, 2000 ), Step( 1f )]
+    public float Speed { get; set; } = 500f;
+
+    [Property, Title( "#forced_entry.handle.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 12 ), Range( 0, 10 ), Step( 0.1f )]
+    public float Multiplier { get; set; } = 2f;
+
+    [Property, Title( "#forced_entry.handle.radius" ), Group( "#forced_entry.group.advanced" ), Order( 13 ), Range( 0, 50 ), Step( 0.5f )]
+    public float Radius { get; set; } = 5f;
+
+    [Property, Title( "#forced_entry.blast.enabled" ), Group( "#forced_entry.group.advanced" ), Order( 14 )]
+    public bool ExplosionEnabled { get; set; } = true;
+
+    [Property, Title( "#forced_entry.blast.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 15 ), Range( 0, 10 ), Step( 0.1f )]
+    public float ExplosionDamageMultiplier { get; set; } = 1.5f;
+
+    [Property, Title( "#forced_entry.blast.speed" ), Group( "#forced_entry.group.advanced" ), Order( 16 ), Range( 1, 2000 ), Step( 1f )]
+    public float ExplosionOpenSpeed { get; set; } = 800f;
+
+    [Property, Title( "#forced_entry.blast.minimum" ), Group( "#forced_entry.group.advanced" ), Order( 17 ), Range( 0, 500 ), Step( 1f )]
+    public float MinimumExplosionDamage { get; set; } = 0f;
+
+    [Property, Title( "#forced_entry.detachthreshold" ), Group( "#forced_entry.group.advanced" ), Order( 18 ), Range( 0, 500 ), Step( 1f )]
+    public float DetachThreshold { get; set; } = 75f;
+
+    [Property, Title( "#forced_entry.impactdamageenabled" ), Group( "#forced_entry.group.advanced" ), Order( 19 )]
+    public bool ImpactDamageEnabled { get; set; } = false;
+
+    [Property, Title( "#forced_entry.debrislifetime" ), Group( "#forced_entry.group.advanced" ), Order( 20 ), Range( 0, 300 ), Step( 1f )]
+    public float DebrisLifetime { get; set; } = 15f;
+
+    [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.advanced" ), Order( 21 )]
+    public bool HingesEnabled { get; set; } = true;
+
+    [Property, Title( "#forced_entry.hingeradius" ), Group( "#forced_entry.group.advanced" ), Order( 22 ), Range( 0, 20 ), Step( 0.5f )]
+    public float HingeRadius { get; set; } = 5f;
+
+    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.advanced" ), Order( 23 )]
+    public bool HingeAutoRepair { get; set; } = true;
+
+    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.advanced" ), Order( 24 ), Range( 0, 100 ), Step( 1f )]
+    public float SoundVolume { get; set; } = 100f;
 
     private bool CanDetach()
     {
-        return DetachEnabled && Mode != ForcedEntryMode.Classic;
+        return Mode != ForcedEntryMode.Classic;
     }
 
     public bool CanDamageHinges()
     {
-        return HingesEnabled && ShotgunDetachEnabled && CanDetach();
+        return HingesEnabled && CanDetach();
     }
 
     public bool ShouldDetach( bool hingesBroken, float blastDamage )
@@ -149,7 +128,6 @@ public sealed class ForcedEntrySettings
         HingeRepairDelay = Math.Clamp( HingeRepairDelay, 1f, 600f );
         HingeHealth = MathF.Max( 1f, HingeHealth );
         HingeRadius = MathF.Max( 0f, HingeRadius );
-        SagAngle = Math.Clamp( SagAngle, 0f, 12f );
         DetachThreshold = MathF.Max( 0f, DetachThreshold );
         LaunchMultiplier = Math.Clamp( LaunchMultiplier, 0f, 5f );
         DebrisLifetime = MathF.Max( 0f, DebrisLifetime );
@@ -163,6 +141,14 @@ public sealed class ForcedEntrySettings
         ExplosionOpenSpeed = MathF.Max( 1f, ExplosionOpenSpeed );
         MinimumExplosionDamage = MathF.Max( 0f, MinimumExplosionDamage );
     }
+}
+
+public enum ForcedEntryPreset
+{
+    [Title( "#forced_entry.arcade" )] Arcade,
+    [Title( "#forced_entry.balanced" )] Balanced,
+    [Title( "#forced_entry.realistic" )] Realistic,
+    [Title( "#forced_entry.custom" )] Custom
 }
 
 [Title( "Forced Entry" ), Group( "#spawnmenu.utility.group.server" ), Icon( "meeting_room" ), Order( 50 )]
@@ -186,9 +172,13 @@ public sealed class ForcedEntryPage : UtilityPage
         {
             AddClass( "page" );
             editor = new ForcedEntryEditor();
+            var options = AddChild<UISheet>();
+            options.PropertyFilter = editor.IsOption;
+            options.Target = editor;
             editor.Fields = AddChild<UISheet>();
+            editor.Fields.PropertyFilter = editor.IsVisible;
             var actions = AddChild<UISheet>();
-            actions.PropertyFilter = UISheet.PropertiesAndButtons;
+            actions.PropertyFilter = editor.IsAction;
             actions.Target = editor;
             editor.Status = AddChild<Sandbox.UI.Label>();
         }
@@ -202,10 +192,76 @@ public sealed class ForcedEntryEditor
     public UISheet Fields { get; set; }
     public Sandbox.UI.Label Status { get; set; }
     public ForcedEntrySettings Source { get; set; }
+    private ForcedEntrySettings Draft => (ForcedEntrySettings)Fields.Target;
+    private bool advanced;
+    private bool custom;
+
+    public bool IsOption( SerializedProperty p ) => !p.IsMethod && UISheet.PropertiesAndButtons( p );
+    public bool IsAction( SerializedProperty p ) => p.IsMethod && UISheet.PropertiesAndButtons( p );
+    public bool IsVisible( SerializedProperty p ) => UISheet.PropertiesAndButtons( p ) &&
+        (advanced || p.GroupName == "#forced_entry.group.basic");
+
+    [Property, Title( "#forced_entry.advanced" ), Order( 1 )]
+    public bool Advanced
+    {
+        get => advanced;
+        set
+        {
+            if ( advanced == value ) return;
+            advanced = value;
+            Fields.Rebuild();
+        }
+    }
+
+    // Presets only own these five values. The saved JSON stays editable without a preset override.
+    private static readonly ForcedEntrySettings Arcade = new ForcedEntrySettings
+    {
+        InitialHealth = 50, HingeHealth = 10, Recovery = 10, HingeRepairDelay = 20, DetachThreshold = 40
+    };
+    private static readonly ForcedEntrySettings Balanced = new ForcedEntrySettings();
+    private static readonly ForcedEntrySettings Realistic = new ForcedEntrySettings
+    {
+        InitialHealth = 200, HingeHealth = 40, Recovery = 120, HingeRepairDelay = 180, DetachThreshold = 150
+    };
+
+    private bool Matches( ForcedEntrySettings values )
+    {
+        return Draft.InitialHealth == values.InitialHealth && Draft.HingeHealth == values.HingeHealth &&
+            Draft.Recovery == values.Recovery && Draft.HingeRepairDelay == values.HingeRepairDelay &&
+            Draft.DetachThreshold == values.DetachThreshold;
+    }
+
+    [Property, Title( "#forced_entry.preset" ), Order( 0 )]
+    public ForcedEntryPreset Preset
+    {
+        get
+        {
+            if ( custom || Draft == null ) return ForcedEntryPreset.Custom;
+            if ( Matches( Balanced ) ) return ForcedEntryPreset.Balanced;
+            if ( Matches( Arcade ) ) return ForcedEntryPreset.Arcade;
+            if ( Matches( Realistic ) ) return ForcedEntryPreset.Realistic;
+            return ForcedEntryPreset.Custom;
+        }
+        set
+        {
+            custom = value == ForcedEntryPreset.Custom;
+            if ( custom ) return;
+            var values = value == ForcedEntryPreset.Arcade ? Arcade :
+                value == ForcedEntryPreset.Realistic ? Realistic : Balanced;
+            Draft.InitialHealth = values.InitialHealth;
+            Draft.HingeHealth = values.HingeHealth;
+            Draft.Recovery = values.Recovery;
+            Draft.HingeRepairDelay = values.HingeRepairDelay;
+            Draft.DetachThreshold = values.DetachThreshold;
+            Fields.Rebuild();
+            Status.Text = "#forced_entry.pending";
+        }
+    }
 
     public void Load( ForcedEntrySettings settings )
     {
         Source = settings;
+        custom = false;
         Fields.Target = Json.Deserialize<ForcedEntrySettings>( Json.Serialize( settings ) );
         Status.Text = "";
     }
@@ -216,7 +272,7 @@ public sealed class ForcedEntryEditor
         if ( !Networking.IsHost ) return;
         var system = Game.ActiveScene.GetSystem<ForcedEntrySystem>();
         if ( system == null || system.Current != Source ) return;
-        system.Save( (ForcedEntrySettings)Fields.Target );
+        system.Save( Draft );
         Load( system.Current );
         Status.Text = "#forced_entry.saved";
     }
@@ -224,8 +280,22 @@ public sealed class ForcedEntryEditor
     [Button( "#forced_entry.defaults", "restart_alt" ), Order( 1 )]
     public void Defaults()
     {
+        custom = false;
         Fields.Target = new ForcedEntrySettings();
         Status.Text = "#forced_entry.pending";
+    }
+}
+
+// Read old opt-outs without writing obsolete keys into new configurations.
+public sealed class ForcedEntryLegacyOptions
+{
+    public bool DetachEnabled { get; set; } = true;
+    public bool ShotgunDetachEnabled { get; set; } = true;
+
+    public void Migrate( ForcedEntrySettings settings )
+    {
+        if ( !DetachEnabled ) settings.Mode = ForcedEntryMode.Classic;
+        if ( !ShotgunDetachEnabled ) settings.HingesEnabled = false;
     }
 }
 
@@ -258,6 +328,16 @@ public sealed class ForcedEntrySystem : GameObjectSystem
             return;
         }
 
+        if ( json.Contains( "DetachEnabled", StringComparison.OrdinalIgnoreCase ) )
+        {
+            var legacy = FileSystem.Data.ReadJsonOrDefault<ForcedEntryLegacyOptions>( SettingsPath, null );
+            if ( legacy == null )
+            {
+                Log.Warning( "Forced Entry: invalid legacy options, keeping previous settings." );
+                return;
+            }
+            legacy.Migrate( updated );
+        }
         updated.Normalize();
         Apply( updated );
     }
@@ -465,14 +545,13 @@ public sealed class ForcedEntryHinges
 
     public bool Damage( int target, float damage, ForcedEntrySettings settings )
     {
-        if ( settings.HingeAutoRepair && (repairStart < 0 || settings.RestartHingeRepair) )
+        if ( settings.HingeAutoRepair )
             repairStart = Time.Now;
 
         var fraction = damage / settings.HingeHealth;
         if ( target == 1 ) upperDamage = MathF.Min( 1f, upperDamage + fraction );
         else lowerDamage = MathF.Min( 1f, lowerDamage + fraction );
-        if ( settings.RequireBothHinges ) return upperDamage >= 1 && lowerDamage >= 1;
-        return upperDamage >= 1 || lowerDamage >= 1;
+        return upperDamage >= 1 && lowerDamage >= 1;
     }
 
     // Each leaf owns one clock. Repair never changes panel health or the breach cooldown.
@@ -504,13 +583,6 @@ public sealed class ForcedEntryHinges
         }
 
         var broken = upperDamage >= 1 || lowerDamage >= 1;
-        var degrees = broken ? settings.SagAngle : 0f;
-        if ( degrees == 0 && (!tilted || broken || !settings.SmoothHingeRepair) )
-        {
-            Straighten( door );
-            return;
-        }
-
         // Retain the supporting pin until the return animation completes.
         if ( broken )
         {
@@ -518,7 +590,7 @@ public sealed class ForcedEntryHinges
             if ( tilted && support != pinPosition ) Straighten( door );
             support = pinPosition;
         }
-        Animate( door, degrees );
+        Animate( door, broken ? 4f : 0f );
     }
 
     private void Animate( Sandbox.Mapping.Door door, float degrees )
@@ -834,7 +906,7 @@ public sealed class ForcedEntryDoor : Component
             }
         }
         door.Speed = blast ? Settings.ExplosionOpenSpeed : Settings.Speed;
-        if ( Settings.DirectionalOpening ) ChooseDirection( hit, blast );
+        ChooseDirection( hit, blast );
         if ( GameObject.Network.Active ) GameObject.Network.Refresh( door );
         door.Open( hit.Attacker );
         if ( !blast && !hingeRelease ) feedback.Play( Settings, hit, false );

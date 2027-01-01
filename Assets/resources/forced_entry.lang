@@ -1,44 +1,28 @@
 {
   "@prefix": "forced_entry",
-  "group.general": {
-    "en": "General",
-    "ru": "Общие"
-  },
-  "group.bullets": {
-    "en": "Gunfire",
-    "ru": "Выстрелы"
-  },
-  "group.explosions": {
-    "en": "Explosions",
-    "ru": "Взрывы"
-  },
   "enabled": {
     "en": "Enable door breaching",
     "ru": "Включить взлом"
   },
   "health": {
-    "en": "Door health",
-    "ru": "Здоровье двери"
+    "en": "Lock health",
+    "ru": "Прочность замка"
   },
   "recovery": {
-    "en": "Recovery time (s)",
-    "ru": "Восстановление, с"
-  },
-  "direction": {
-    "en": "Open in the direction of impact",
-    "ru": "Открывать по направлению удара"
+    "en": "Door recovery (s)",
+    "ru": "Восстановление двери, с"
   },
   "bullet.enabled": {
     "en": "Bullet damage",
     "ru": "Урон от пуль"
   },
   "bullet.multiplier": {
-    "en": "Damage multiplier",
-    "ru": "Множитель урона"
+    "en": "Bullet damage multiplier",
+    "ru": "Множитель урона от пуль"
   },
   "bullet.speed": {
-    "en": "Opening speed",
-    "ru": "Скорость открытия"
+    "en": "Opening speed after a shot",
+    "ru": "Скорость открытия от выстрела"
   },
   "handle.multiplier": {
     "en": "Lock damage multiplier",
@@ -84,14 +68,6 @@
     "en": "Breach mode",
     "ru": "Режим взлома"
   },
-  "detachenabled": {
-    "en": "Allow doors to come off hinges",
-    "ru": "Разрешить срыв с петель"
-  },
-  "shotgundetachenabled": {
-    "en": "Allow shotgun hits on hinges",
-    "ru": "Повреждение петель дробовиком"
-  },
   "detachthreshold": {
     "en": "Hybrid blast threshold",
     "ru": "Порог взрыва в гибридном режиме"
@@ -107,10 +83,6 @@
   "debrislifetime": {
     "en": "Detached door lifetime (s)",
     "ru": "Время жизни полотна, с"
-  },
-  "group.physics": {
-    "en": "Door physics",
-    "ru": "Физика дверей"
   },
   "classic": {
     "en": "Classic",
@@ -130,27 +102,11 @@
   },
   "hingehealth": {
     "en": "Health per hinge",
-    "ru": "Здоровье каждой петли"
+    "ru": "Прочность одной петли"
   },
   "hingeradius": {
     "en": "Hinge hit radius",
     "ru": "Радиус попадания по петле"
-  },
-  "requirebothhinges": {
-    "en": "Require both hinges",
-    "ru": "Требовать обе петли"
-  },
-  "sagangle": {
-    "en": "Sag angle (°)",
-    "ru": "Угол провисания (°)"
-  },
-  "group.hinges": {
-    "en": "Hinges",
-    "ru": "Петли"
-  },
-  "group.feedback": {
-    "en": "Sound and effects",
-    "ru": "Звук и эффекты"
   },
   "sound.enabled": {
     "en": "Lock and hinge sounds",
@@ -169,15 +125,39 @@
     "ru": "Автовосстановление петель"
   },
   "hingerepairdelay": {
-    "en": "Repair delay (s)",
-    "ru": "Задержка ремонта (с)"
+    "en": "Hinge repair (s)",
+    "ru": "Ремонт петель, с"
   },
-  "restarthingerepair": {
-    "en": "Restart timer on hinge hits",
-    "ru": "Сбрасывать таймер при попадании по петле"
+  "group.basic": {
+    "en": "Basic",
+    "ru": "Основные"
   },
-  "smoothhingerepair": {
-    "en": "Smooth straightening",
-    "ru": "Плавное выравнивание"
+  "group.advanced": {
+    "en": "Advanced",
+    "ru": "Расширенные"
+  },
+  "preset": {
+    "en": "Preset",
+    "ru": "Пресет"
+  },
+  "arcade": {
+    "en": "Arcade",
+    "ru": "Аркадный"
+  },
+  "balanced": {
+    "en": "Balanced",
+    "ru": "Сбалансированный"
+  },
+  "realistic": {
+    "en": "Realistic",
+    "ru": "Реалистичный"
+  },
+  "custom": {
+    "en": "Custom",
+    "ru": "Свой"
+  },
+  "advanced": {
+    "en": "Show advanced settings",
+    "ru": "Показать расширенные настройки"
   }
 }
