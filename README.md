@@ -25,8 +25,7 @@ Once a door gives way, players can't operate it or breach it again for **30 seco
 When a door runs out of health, the selected mode determines what happens next.
 
 - **Classic** swings the door open on its hinges.
-- **Physics** sends the door flying when an explosion depletes its health or you break the hinges.
-- **Hybrid** is the default. An explosion must deplete the door’s health and deal at least 75 damage in one blast to tear it free. A weaker finishing blast breaks the lock. You can also shoot the hinges.
+- **Physics** is the default. Any blast that depletes the remaining door health tears the door free. Breaking both hinges does the same.
 
 Shots to the panel deal no damage. Shooting the lock opens the door on its hinges. Sliding doors stay on their tracks.
 
@@ -46,7 +45,7 @@ Pistols and rifles can break locks, but only shotguns damage hinges. When a pell
 
 **Third-party shotguns** are detected automatically. For bullet hits, Forced Entry recognizes `ammo/shotgun.ammo`, the `shotgun` tag on the weapon or its attack, or the combination of `HoldType = "shotgun"` and `Ballistics.Pellets > 1`. Authors using custom damage systems can pass `shotgun` in `DamageInfo.Tags`. A weapon name alone is insufficient.
 
-Hinges work in **Hybrid** and **Physics** when breakable hinges are enabled. Each leaf needs its own door component, collider and pivot. The default targets sit 10% of the door height from the top and bottom on the pivot side. Map authors can place direct children named `hinge_top` and `hinge_bottom` on each leaf to override those positions.
+Hinges work in **Physics** when breakable hinges are enabled. Each leaf needs its own door component, collider and pivot. The default targets sit 10% of the door height from the top and bottom on the pivot side. Map authors can place direct children named `hinge_top` and `hinge_bottom` on each leaf to override those positions.
 
 ## Host settings
 
@@ -54,19 +53,19 @@ Hold **Q** to open the spawn menu, then go to **Settings → Server → Forced E
 
 **Basic** settings cover the add-on switch, breach mode, lock and hinge health, door recovery and hinge repair times, launch force, sounds and sparks.
 
-Turn on **Show advanced settings** to adjust bullet and blast damage, hit radii, opening speeds, blast threshold, impact damage, debris lifetime, breakable hinges, automatic hinge repair and volume.
+Turn on **Show advanced settings** to adjust bullet and blast damage, hit radii, opening speeds, impact damage, debris lifetime, breakable hinges, automatic hinge repair and volume.
 
 ### Presets
 
-| Preset | Lock | Each hinge | Door recovery | Hinge repair | Hybrid blast threshold |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Arcade | 50 | 10 | 10 s | 20 s | 40 |
-| Balanced (default) | 100 | 20 | 30 s | 60 s | 75 |
-| Realistic | 200 | 40 | 120 s | 180 s | 150 |
+| Preset | Lock | Each hinge | Door recovery | Hinge repair |
+| --- | ---: | ---: | ---: | ---: |
+| Arcade | 50 | 10 | 10 s | 20 s |
+| Balanced (default) | 100 | 20 | 30 s | 60 s |
+| Realistic | 200 | 40 | 120 s | 180 s |
 
-Presets change only the five values above. Choose **Custom** to start from the current values. Editing any of the five switches the menu to Custom unless the values match a preset. The file stores the values, and the menu detects the matching preset when reloaded.
+Presets change only the four values above. Choose **Custom** to start from the current values. Editing any of the four switches the menu to Custom unless the values match a preset. The file stores the values, and the menu detects the matching preset when reloaded.
 
-Older configurations that disabled detachment use Classic mode. Disabling shotgun damage to hinges in an older file disables breakable hinges. Doors now always swing away from the impact. A shotgun must break both hinges to detach a door. The first broken hinge makes the door sag by 4°.
+Existing Hybrid configurations switch to Physics. Older configurations that disabled detachment use Classic mode. Disabling shotgun damage to hinges in an older file disables breakable hinges. Doors now always swing away from the impact. A shotgun must break both hinges to detach a door. The first broken hinge makes the door sag by 4°.
 
 For an **explosives-only** game, turn off **Bullet damage** and leave **Explosion damage** on.
 
@@ -90,8 +89,7 @@ On first launch, the add-on creates `sbox/data/facepunch/sandbox/forced_entry.js
 | `ExplosionDamageMultiplier` | `1.5` | Scale blast damage received by the door. |
 | `ExplosionOpenSpeed` | `800` | Opening speed when a blast breaches the door. |
 | `MinimumExplosionDamage` | `0` | Ignore blasts below this damage threshold before applying the multiplier. |
-| `Mode` | `Hybrid` | Choose `Classic`, `Physics`, or `Hybrid`. |
-| `DetachThreshold` | `75` | Minimum damage from the finishing explosion in Hybrid mode. |
+| `Mode` | `Physics` | Choose `Classic` or `Physics`. |
 | `LaunchMultiplier` | `1` | Scale launch speed and spin from 0 to 5. |
 | `ImpactDamageEnabled` | `false` | Allow a fast-moving door to damage players and other damageable objects. |
 | `DebrisLifetime` | `15` | Seconds before the loose panel disappears. Recovery always removes it first if it ends sooner. |
@@ -116,7 +114,7 @@ Open the [startup scene](Assets/scenes/minimal.scene) in the s&box editor. Three
 |---|---|
 | Blue | Shoot the yellow lock marker (`lock`) from either side. The door should swing open when its health reaches zero. |
 | Green | Shoot the yellow handle marker (`handle`). It serves as the target when the lock marker is missing. |
-| Red | There is no lock or handle marker. In Hybrid mode, shoot both orange hinges with a shotgun or use explosives. |
+| Red | There is no lock or handle marker. In Physics mode, shoot both orange hinges with a shotgun or use explosives. |
 
 ## Map compatibility
 

@@ -68,10 +68,6 @@
     "en": "Breach mode",
     "ru": "Режим взлома"
   },
-  "detachthreshold": {
-    "en": "Hybrid blast threshold",
-    "ru": "Порог взрыва в гибридном режиме"
-  },
   "launchmultiplier": {
     "en": "Launch force multiplier",
     "ru": "Множитель силы отлёта"
@@ -91,10 +87,6 @@
   "physics": {
     "en": "Physics",
     "ru": "Физический"
-  },
-  "hybrid": {
-    "en": "Hybrid",
-    "ru": "Гибридный"
   },
   "hingesenabled": {
     "en": "Breakable hinges",

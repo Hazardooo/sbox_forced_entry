@@ -6,7 +6,7 @@ Forced Entry adds destructible locks and hinges to standard Sandbox doors. In mu
 [list]
 [*]Shoot the lock from either side. If the map has no separate lock marker, aim for the handle. [b]Shots to the panel deal no damage.[/b]
 [*]Use a shotgun on the upper and lower hinges in either order. The door sags after the first hinge breaks and comes loose after the second.
-[*]Use explosives to breach several doors at once. In Hybrid mode, a strong enough blast can tear a door off its hinges.
+[*]Use explosives to breach several doors at once. In Physics mode, any blast that depletes the remaining door health tears the door free.
 [/list]
 
 Pistols and rifles can break locks. Only shotguns can damage hinges, including compatible third-party shotguns. If a door has neither a lock nor a handle marker, go for the hinges or use explosives.
@@ -14,9 +14,9 @@ Pistols and rifles can break locks. Only shotguns can damage hinges, including c
 By default, a breached door recovers after 30 seconds and stays unlocked. On double doors, each leaf recovers separately. You can use the intact leaf without closing the breached one.
 
 [h2]Host settings[/h2]
-Choose Arcade, Balanced or Realistic, or tune your own Custom setup. Presets adjust lock and hinge health, door recovery, hinge repair time and the Hybrid blast threshold. By default, hinges repair 60 seconds after the last hinge hit and the door straightens smoothly.
+Choose Arcade, Balanced or Realistic, or tune your own Custom setup. Presets adjust lock and hinge health, door recovery and hinge repair time. By default, hinges repair 60 seconds after the last hinge hit and the door straightens smoothly.
 
-Hold [b]Q[/b] and open [b]Settings → Server → Forced Entry[/b]. Basic settings include breach mode, health, recovery, launch force, sounds and sparks. Show advanced settings to adjust damage, hit radii and volume. The menu supports English and Russian.
+Hold [b]Q[/b] and open [b]Settings → Server → Forced Entry[/b]. Physics is the default. Classic keeps doors on their hinges. Basic settings include breach mode, health, recovery, launch force, sounds and sparks. Show advanced settings to adjust damage, hit radii and volume. The menu supports English and Russian.
 
 Works with standard Sandbox doors that have a collider. Decorative doors and custom controllers are outside its scope. Double Door Fix is optional.
 

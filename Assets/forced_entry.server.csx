@@ -24,8 +24,7 @@ SOFTWARE.
 public enum ForcedEntryMode
 {
     [Title( "#forced_entry.classic" )] Classic,
-    [Title( "#forced_entry.physics" )] Physics,
-    [Title( "#forced_entry.hybrid" )] Hybrid
+    [Title( "#forced_entry.physics" )] Physics
 }
 
 public sealed class ForcedEntrySettings
@@ -34,7 +33,7 @@ public sealed class ForcedEntrySettings
     public bool ActiveBreach { get; set; } = true;
 
     [Property, Title( "#forced_entry.mode" ), Group( "#forced_entry.group.basic" ), Order( 1 )]
-    public ForcedEntryMode Mode { get; set; } = ForcedEntryMode.Hybrid;
+    public ForcedEntryMode Mode { get; set; } = ForcedEntryMode.Physics;
 
     [Property, Title( "#forced_entry.health" ), Group( "#forced_entry.group.basic" ), Order( 2 ), Range( 1, 1000 ), Step( 1f )]
     public float InitialHealth { get; set; } = 100f;
@@ -84,51 +83,42 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.blast.minimum" ), Group( "#forced_entry.group.advanced" ), Order( 17 ), Range( 0, 500 ), Step( 1f )]
     public float MinimumExplosionDamage { get; set; } = 0f;
 
-    [Property, Title( "#forced_entry.detachthreshold" ), Group( "#forced_entry.group.advanced" ), Order( 18 ), Range( 0, 500 ), Step( 1f )]
-    public float DetachThreshold { get; set; } = 75f;
-
-    [Property, Title( "#forced_entry.impactdamageenabled" ), Group( "#forced_entry.group.advanced" ), Order( 19 )]
+    [Property, Title( "#forced_entry.impactdamageenabled" ), Group( "#forced_entry.group.advanced" ), Order( 18 )]
     public bool ImpactDamageEnabled { get; set; } = false;
 
-    [Property, Title( "#forced_entry.debrislifetime" ), Group( "#forced_entry.group.advanced" ), Order( 20 ), Range( 0, 300 ), Step( 1f )]
+    [Property, Title( "#forced_entry.debrislifetime" ), Group( "#forced_entry.group.advanced" ), Order( 19 ), Range( 0, 300 ), Step( 1f )]
     public float DebrisLifetime { get; set; } = 15f;
 
-    [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.advanced" ), Order( 21 )]
+    [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.advanced" ), Order( 20 )]
     public bool HingesEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.hingeradius" ), Group( "#forced_entry.group.advanced" ), Order( 22 ), Range( 0, 20 ), Step( 0.5f )]
+    [Property, Title( "#forced_entry.hingeradius" ), Group( "#forced_entry.group.advanced" ), Order( 21 ), Range( 0, 20 ), Step( 0.5f )]
     public float HingeRadius { get; set; } = 5f;
 
-    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.advanced" ), Order( 23 )]
+    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.advanced" ), Order( 22 )]
     public bool HingeAutoRepair { get; set; } = true;
 
-    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.advanced" ), Order( 24 ), Range( 0, 100 ), Step( 1f )]
+    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.advanced" ), Order( 23 ), Range( 0, 100 ), Step( 1f )]
     public float SoundVolume { get; set; } = 100f;
-
-    private bool CanDetach()
-    {
-        return Mode != ForcedEntryMode.Classic;
-    }
 
     public bool CanDamageHinges()
     {
-        return HingesEnabled && CanDetach();
+        return Mode == ForcedEntryMode.Physics && HingesEnabled;
     }
 
-    public bool ShouldDetach( bool hingesBroken, float blastDamage )
+    public bool ShouldDetach( bool hingesBroken, bool blast )
     {
-        if ( hingesBroken ) return CanDamageHinges();
-        if ( !CanDetach() ) return false;
-        return blastDamage > 0 && (Mode == ForcedEntryMode.Physics || blastDamage >= DetachThreshold);
+        return Mode == ForcedEntryMode.Physics && (blast || (hingesBroken && HingesEnabled));
     }
 
     public void Normalize()
     {
+        // Older configs may store the former third mode as a number.
+        if ( (int)Mode == 2 ) Mode = ForcedEntryMode.Physics;
         SoundVolume = Math.Clamp( SoundVolume, 0f, 100f );
         HingeRepairDelay = Math.Clamp( HingeRepairDelay, 1f, 600f );
         HingeHealth = MathF.Max( 1f, HingeHealth );
         HingeRadius = MathF.Max( 0f, HingeRadius );
-        DetachThreshold = MathF.Max( 0f, DetachThreshold );
         LaunchMultiplier = Math.Clamp( LaunchMultiplier, 0f, 5f );
         DebrisLifetime = MathF.Max( 0f, DebrisLifetime );
         InitialHealth = MathF.Max( 1f, InitialHealth );
@@ -213,22 +203,21 @@ public sealed class ForcedEntryEditor
         }
     }
 
-    // Presets only own these five values. The saved JSON stays editable without a preset override.
+    // Presets only own these four values. The saved JSON stays editable without a preset override.
     private static readonly ForcedEntrySettings Arcade = new ForcedEntrySettings
     {
-        InitialHealth = 50, HingeHealth = 10, Recovery = 10, HingeRepairDelay = 20, DetachThreshold = 40
+        InitialHealth = 50, HingeHealth = 10, Recovery = 10, HingeRepairDelay = 20
     };
     private static readonly ForcedEntrySettings Balanced = new ForcedEntrySettings();
     private static readonly ForcedEntrySettings Realistic = new ForcedEntrySettings
     {
-        InitialHealth = 200, HingeHealth = 40, Recovery = 120, HingeRepairDelay = 180, DetachThreshold = 150
+        InitialHealth = 200, HingeHealth = 40, Recovery = 120, HingeRepairDelay = 180
     };
 
     private bool Matches( ForcedEntrySettings values )
     {
         return Draft.InitialHealth == values.InitialHealth && Draft.HingeHealth == values.HingeHealth &&
-            Draft.Recovery == values.Recovery && Draft.HingeRepairDelay == values.HingeRepairDelay &&
-            Draft.DetachThreshold == values.DetachThreshold;
+            Draft.Recovery == values.Recovery && Draft.HingeRepairDelay == values.HingeRepairDelay;
     }
 
     [Property, Title( "#forced_entry.preset" ), Order( 0 )]
@@ -252,7 +241,6 @@ public sealed class ForcedEntryEditor
             Draft.HingeHealth = values.HingeHealth;
             Draft.Recovery = values.Recovery;
             Draft.HingeRepairDelay = values.HingeRepairDelay;
-            Draft.DetachThreshold = values.DetachThreshold;
             Fields.Rebuild();
             Status.Text = "#forced_entry.pending";
         }
@@ -321,8 +309,9 @@ public sealed class ForcedEntrySystem : GameObjectSystem
         var json = FileSystem.Data.ReadAllText( SettingsPath );
         if ( json == lastJson ) return;
         lastJson = json;
-        var updated = FileSystem.Data.ReadJsonOrDefault<ForcedEntrySettings>( SettingsPath, null );
-        if ( updated == null )
+        // Map old enum names before parsing so the rest of the host's settings survive.
+        var migrated = json.Replace( "\"Hybrid\"", "\"Physics\"", StringComparison.OrdinalIgnoreCase );
+        if ( !Json.TryDeserialize<ForcedEntrySettings>( migrated, out var updated ) || updated == null )
         {
             Log.Warning( "Forced Entry: invalid forced_entry.json, keeping previous settings." );
             return;
@@ -851,7 +840,7 @@ public sealed class ForcedEntryDoor : Component
             return;
         }
         Remaining = MathF.Max( 0f, Remaining - dealt );
-        if ( Remaining <= 0 ) Breach( hit, blast ? damage : 0f );
+        if ( Remaining <= 0 ) Breach( hit, blast );
     }
 
     private void FinishVolley()
@@ -861,7 +850,7 @@ public sealed class ForcedEntryDoor : Component
         if ( Settings.ActiveBreach )
         {
             if ( !hingeShot ) Remaining = MathF.Max( 0f, Remaining - volleyDamage );
-            if ( brokenHinges || Remaining <= 0 ) Breach( finalHit, 0f );
+            if ( brokenHinges || Remaining <= 0 ) Breach( finalHit, false );
         }
         finalHit = default;
     }
@@ -873,9 +862,8 @@ public sealed class ForcedEntryDoor : Component
         brokenHinges = false;
     }
 
-    private void Breach( DamageInfo hit, float blastDamage )
+    private void Breach( DamageInfo hit, bool blast )
     {
-        var blast = blastDamage > 0;
         Remaining = 0f;
         if ( Link != null )
         {
@@ -888,7 +876,7 @@ public sealed class ForcedEntryDoor : Component
         door.IsLocked = false;
         recoverAt = Settings.Recovery;
         // A sagging corner can intersect the frame. Start the free body in its fitted pose.
-        var detach = door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating && Settings.ShouldDetach( brokenHinges, blastDamage );
+        var detach = door.Mode == Sandbox.Mapping.Door.DoorMode.Rotating && Settings.ShouldDetach( brokenHinges, blast );
         var hingeRelease = brokenHinges;
         ResetHinges();
         if ( detach )

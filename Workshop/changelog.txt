@@ -1,3 +1,8 @@
+v1.5.0
+Physics is now the default. Any blast that depletes the remaining door health tears the door free. Classic keeps doors on their hinges. Removed Hybrid and its blast threshold. Existing Hybrid configurations switch to Physics.
+
+Физический режим теперь включён по умолчанию. Любой взрыв, обнуляющий здоровье двери, срывает её с петель. В классическом режиме дверь остаётся на петлях. Гибридный режим и порог срыва удалены. Старые настройки Hybrid автоматически переходят на Physics.
+
 v1.4.0
 Shoot the lock from either side, break both hinges with a shotgun, or use explosives. Shots to the panel no longer damage the door. Added Arcade, Balanced, Realistic and Custom presets. The host menu now shows nine basic settings and hides sixteen advanced settings by default.
 
