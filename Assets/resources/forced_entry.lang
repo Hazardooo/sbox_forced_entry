@@ -147,9 +147,6 @@
   "custom": {
     "en": "Custom",
     "ru": "Свой"
-  },
-  "advanced": {
-    "en": "Show advanced settings",
-    "ru": "Показать расширенные настройки"
+
   }
 }

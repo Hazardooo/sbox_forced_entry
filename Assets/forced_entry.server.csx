@@ -56,49 +56,52 @@ public sealed class ForcedEntrySettings
     [Property, Title( "#forced_entry.effects.enabled" ), Group( "#forced_entry.group.basic" ), Order( 8 )]
     public bool EffectsEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.bullet.enabled" ), Group( "#forced_entry.group.advanced" ), Order( 9 )]
+    [Property, ToggleGroup( "Advanced", Label = "#forced_entry.group.advanced" ), Order( 9 ), System.Text.Json.Serialization.JsonIgnore]
+    public bool Advanced;
+
+    [Property, Title( "#forced_entry.bullet.enabled" ), ToggleGroup( "Advanced" ), Order( 9 )]
     public bool BulletEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.bullet.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 10 ), Range( 0, 10 ), Step( 0.1f )]
+    [Property, Title( "#forced_entry.bullet.multiplier" ), ToggleGroup( "Advanced" ), Order( 10 ), Range( 0, 10 ), Step( 0.1f )]
     public float BulletDamageMultiplier { get; set; } = 1f;
 
-    [Property, Title( "#forced_entry.bullet.speed" ), Group( "#forced_entry.group.advanced" ), Order( 11 ), Range( 1, 2000 ), Step( 1f )]
+    [Property, Title( "#forced_entry.bullet.speed" ), ToggleGroup( "Advanced" ), Order( 11 ), Range( 1, 2000 ), Step( 1f )]
     public float Speed { get; set; } = 500f;
 
-    [Property, Title( "#forced_entry.handle.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 12 ), Range( 0, 10 ), Step( 0.1f )]
+    [Property, Title( "#forced_entry.handle.multiplier" ), ToggleGroup( "Advanced" ), Order( 12 ), Range( 0, 10 ), Step( 0.1f )]
     public float Multiplier { get; set; } = 2f;
 
-    [Property, Title( "#forced_entry.handle.radius" ), Group( "#forced_entry.group.advanced" ), Order( 13 ), Range( 0, 50 ), Step( 0.5f )]
+    [Property, Title( "#forced_entry.handle.radius" ), ToggleGroup( "Advanced" ), Order( 13 ), Range( 0, 50 ), Step( 0.5f )]
     public float Radius { get; set; } = 5f;
 
-    [Property, Title( "#forced_entry.blast.enabled" ), Group( "#forced_entry.group.advanced" ), Order( 14 )]
+    [Property, Title( "#forced_entry.blast.enabled" ), ToggleGroup( "Advanced" ), Order( 14 )]
     public bool ExplosionEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.blast.multiplier" ), Group( "#forced_entry.group.advanced" ), Order( 15 ), Range( 0, 10 ), Step( 0.1f )]
+    [Property, Title( "#forced_entry.blast.multiplier" ), ToggleGroup( "Advanced" ), Order( 15 ), Range( 0, 10 ), Step( 0.1f )]
     public float ExplosionDamageMultiplier { get; set; } = 1.5f;
 
-    [Property, Title( "#forced_entry.blast.speed" ), Group( "#forced_entry.group.advanced" ), Order( 16 ), Range( 1, 2000 ), Step( 1f )]
+    [Property, Title( "#forced_entry.blast.speed" ), ToggleGroup( "Advanced" ), Order( 16 ), Range( 1, 2000 ), Step( 1f )]
     public float ExplosionOpenSpeed { get; set; } = 800f;
 
-    [Property, Title( "#forced_entry.blast.minimum" ), Group( "#forced_entry.group.advanced" ), Order( 17 ), Range( 0, 500 ), Step( 1f )]
+    [Property, Title( "#forced_entry.blast.minimum" ), ToggleGroup( "Advanced" ), Order( 17 ), Range( 0, 500 ), Step( 1f )]
     public float MinimumExplosionDamage { get; set; } = 0f;
 
-    [Property, Title( "#forced_entry.impactdamageenabled" ), Group( "#forced_entry.group.advanced" ), Order( 18 )]
+    [Property, Title( "#forced_entry.impactdamageenabled" ), ToggleGroup( "Advanced" ), Order( 18 )]
     public bool ImpactDamageEnabled { get; set; } = false;
 
-    [Property, Title( "#forced_entry.debrislifetime" ), Group( "#forced_entry.group.advanced" ), Order( 19 ), Range( 0, 300 ), Step( 1f )]
+    [Property, Title( "#forced_entry.debrislifetime" ), ToggleGroup( "Advanced" ), Order( 19 ), Range( 0, 300 ), Step( 1f )]
     public float DebrisLifetime { get; set; } = 15f;
 
-    [Property, Title( "#forced_entry.hingesenabled" ), Group( "#forced_entry.group.advanced" ), Order( 20 )]
+    [Property, Title( "#forced_entry.hingesenabled" ), ToggleGroup( "Advanced" ), Order( 20 )]
     public bool HingesEnabled { get; set; } = true;
 
-    [Property, Title( "#forced_entry.hingeradius" ), Group( "#forced_entry.group.advanced" ), Order( 21 ), Range( 0, 20 ), Step( 0.5f )]
+    [Property, Title( "#forced_entry.hingeradius" ), ToggleGroup( "Advanced" ), Order( 21 ), Range( 0, 20 ), Step( 0.5f )]
     public float HingeRadius { get; set; } = 5f;
 
-    [Property, Title( "#forced_entry.hingeautorepair" ), Group( "#forced_entry.group.advanced" ), Order( 22 )]
+    [Property, Title( "#forced_entry.hingeautorepair" ), ToggleGroup( "Advanced" ), Order( 22 )]
     public bool HingeAutoRepair { get; set; } = true;
 
-    [Property, Title( "#forced_entry.sound.volume" ), Group( "#forced_entry.group.advanced" ), Order( 23 ), Range( 0, 100 ), Step( 1f )]
+    [Property, Title( "#forced_entry.sound.volume" ), ToggleGroup( "Advanced" ), Order( 23 ), Range( 0, 100 ), Step( 1f )]
     public float SoundVolume { get; set; } = 100f;
 
     public bool CanDamageHinges()
@@ -163,13 +166,10 @@ public sealed class ForcedEntryPage : UtilityPage
             AddClass( "page" );
             editor = new ForcedEntryEditor();
             var options = AddChild<UISheet>();
-            options.PropertyFilter = editor.IsOption;
+            options.PropertyFilter = UISheet.PropertiesAndButtons;
             options.Target = editor;
             editor.Fields = AddChild<UISheet>();
-            editor.Fields.PropertyFilter = editor.IsVisible;
-            var actions = AddChild<UISheet>();
-            actions.PropertyFilter = editor.IsAction;
-            actions.Target = editor;
+            editor.Fields.PropertyFilter = UISheet.PropertiesAndButtons;
             editor.Status = AddChild<Sandbox.UI.Label>();
         }
         if ( editor.Source != system.Current ) editor.Load( system.Current );
@@ -183,25 +183,7 @@ public sealed class ForcedEntryEditor
     public Sandbox.UI.Label Status { get; set; }
     public ForcedEntrySettings Source { get; set; }
     private ForcedEntrySettings Draft => (ForcedEntrySettings)Fields.Target;
-    private bool advanced;
     private bool custom;
-
-    public bool IsOption( SerializedProperty p ) => !p.IsMethod && UISheet.PropertiesAndButtons( p );
-    public bool IsAction( SerializedProperty p ) => p.IsMethod && UISheet.PropertiesAndButtons( p );
-    public bool IsVisible( SerializedProperty p ) => UISheet.PropertiesAndButtons( p ) &&
-        (advanced || p.GroupName == "#forced_entry.group.basic");
-
-    [Property, Title( "#forced_entry.advanced" ), Order( 1 )]
-    public bool Advanced
-    {
-        get => advanced;
-        set
-        {
-            if ( advanced == value ) return;
-            advanced = value;
-            Fields.Rebuild();
-        }
-    }
 
     // Presets only own these four values. The saved JSON stays editable without a preset override.
     private static readonly ForcedEntrySettings Arcade = new ForcedEntrySettings
@@ -254,7 +236,7 @@ public sealed class ForcedEntryEditor
         Status.Text = "";
     }
 
-    [Button( "#forced_entry.apply", "save" ), Order( 0 )]
+    [Button( "#forced_entry.apply", "save" ), Order( 1 )]
     public void Save()
     {
         if ( !Networking.IsHost ) return;
@@ -265,7 +247,7 @@ public sealed class ForcedEntryEditor
         Status.Text = "#forced_entry.saved";
     }
 
-    [Button( "#forced_entry.defaults", "restart_alt" ), Order( 1 )]
+    [Button( "#forced_entry.defaults", "restart_alt" ), Order( 2 )]
     public void Defaults()
     {
         custom = false;

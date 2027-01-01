@@ -1,3 +1,8 @@
+v1.5.1
+Fixed the host settings menu failing to load in s&box. The mode selector shows only Classic and Physics. Presets and the Advanced toggle work again.
+
+Исправлена ошибка загрузки меню хоста в s&box. В списке режимов остались только «Классический» и «Физический». Пресеты и переключатель «Расширенные» снова работают.
+
 v1.5.0
 Physics is now the default. Any blast that depletes the remaining door health tears the door free. Classic keeps doors on their hinges. Removed Hybrid and its blast threshold. Existing Hybrid configurations switch to Physics.
 

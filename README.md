@@ -53,7 +53,7 @@ Hold **Q** to open the spawn menu, then go to **Settings → Server → Forced E
 
 **Basic** settings cover the add-on switch, breach mode, lock and hinge health, door recovery and hinge repair times, launch force, sounds and sparks.
 
-Turn on **Show advanced settings** to adjust bullet and blast damage, hit radii, opening speeds, impact damage, debris lifetime, breakable hinges, automatic hinge repair and volume.
+Turn on **Advanced** to adjust bullet and blast damage, hit radii, opening speeds, impact damage, debris lifetime, breakable hinges, automatic hinge repair and volume.
 
 ### Presets
 
